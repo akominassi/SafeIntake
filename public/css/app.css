@@ -92,54 +92,106 @@ small, .muted { color: var(--muted); font-weight: normal; }
   border-bottom: 1px solid var(--border);
 }
 
+/* Small screens: brand and tools on the first row, two equal tabs below. */
 .topbar__inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 1rem;
-  padding: 0.6rem var(--space);
+  gap: 0.5rem 0.25rem;
   max-width: 52rem;
   margin: 0 auto;
+  padding: 0.5rem var(--space);
 }
-body[data-quick-exit-enabled] .topbar__inner { padding-right: 8.5rem; }
+.topbar--admin .topbar__inner { max-width: 64rem; }
 
 .brand {
+  font-size: 1.15rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--text);
+  line-height: 1.25;
   text-decoration: none;
-  margin-right: auto;
 }
+.brand small { display: block; font-size: 0.8rem; letter-spacing: 0; }
 
 .topbar__nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0.9rem;
-  align-items: center;
-  font-size: 0.92rem;
+  order: 1;
+  flex-basis: 100%;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.25rem;
 }
-.topbar__nav a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
+
+.topbar__nav a, .topbar__tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.topbar__tool { padding-left: 0.25rem; padding-right: 0.25rem; }
+.topbar__nav a:hover, .topbar__tool:hover { background: var(--bg); color: var(--text); }
+.topbar__nav a[aria-current="page"] {
+  background: var(--info-bg);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.topbar__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-left: auto;
+}
+/* Room for the quick exit button, which is fixed on small screens. */
+body[data-quick-exit-enabled] .topbar__tools { padding-right: 8rem; }
 
 /* Always visible, always in the same place, easy to hit with a thumb. */
 .quick-exit {
   position: fixed;
   top: 0.5rem;
-  right: 0.5rem;
+  right: var(--space);
   z-index: 50;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.9rem;
-  padding: 0.5rem 0.9rem;
+  width: 7.5rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.5rem;
   border-radius: 8px;
   background: var(--exit);
   color: #fff;
+  font-size: 0.95rem;
   font-weight: 700;
   text-decoration: none;
   text-align: center;
   line-height: 1.2;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 .quick-exit:hover, .quick-exit:focus { background: var(--exit-hover); color: #fff; }
+
+/* Larger screens: one row that stays at the top, with the quick exit inside it. */
+@media (min-width: 48rem) {
+  html { scroll-padding-top: 5rem; }
+  .topbar { position: sticky; top: 0; z-index: 50; }
+  .topbar__inner { flex-wrap: nowrap; gap: 1rem; }
+  .brand small { display: inline; font-size: 0.85rem; margin-left: 0.25rem; }
+  .topbar__nav { order: 0; flex-basis: auto; grid-auto-columns: auto; margin-left: 0.5rem; }
+  .topbar__nav a, .topbar__tool { padding-left: 0.8rem; padding-right: 0.8rem; white-space: nowrap; }
+  body[data-quick-exit-enabled] .topbar__tools { padding-right: 0; }
+  .quick-exit { position: static; }
+}
 
 .quick-exit-hint {
   font-size: 0.85rem;

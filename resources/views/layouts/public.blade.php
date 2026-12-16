@@ -17,12 +17,12 @@
             <nav class="topbar__nav" aria-label="{{ __('ui.app_name') }}">
                 <a href="{{ localized_route('report.create') }}" @if(request()->routeIs('report.*')) aria-current="page" @endif>{{ __('ui.nav.report') }}</a>
                 <a href="{{ localized_route('track.show') }}" @if(request()->routeIs('track.*')) aria-current="page" @endif>{{ __('ui.nav.track') }}</a>
-                <a href="{{ url()->current() }}?lang={{ __('ui.lang_switch_code') }}" lang="{{ __('ui.lang_switch_code') }}" hreflang="{{ __('ui.lang_switch_code') }}">{{ __('ui.lang_switch') }}</a>
             </nav>
+            <div class="topbar__tools">
+                <a class="topbar__tool" href="{{ url()->current() }}?lang={{ __('ui.lang_switch_code') }}" lang="{{ __('ui.lang_switch_code') }}" hreflang="{{ __('ui.lang_switch_code') }}">{{ __('ui.lang_switch') }}</a>
+                <a class="quick-exit" href="{{ config('safeintake.quick_exit_url') }}" rel="noreferrer noopener" data-quick-exit>{{ __('ui.quick_exit') }}</a>
+            </div>
         </div>
-        <a class="quick-exit" href="{{ config('safeintake.quick_exit_url') }}" rel="noreferrer noopener" data-quick-exit>
-            {{ __('ui.quick_exit') }}
-        </a>
     </header>
 
     <main id="main" class="container" tabindex="-1">
