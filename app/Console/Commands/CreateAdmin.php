@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\User;
+use App\Support\SetupCode;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Hash;
 
@@ -35,6 +36,7 @@ class CreateAdmin extends Command
             ['email' => $email],
             ['name' => config('safeintake.admin.name'), 'password' => Hash::make($password)],
         );
+        SetupCode::forget();
 
         $this->info("Administrator {$email} is ready (password stored as an Argon2id hash).");
         $this->warn('Now remove ADMIN_PASSWORD from your .env file.');

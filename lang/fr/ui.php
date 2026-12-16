@@ -124,6 +124,22 @@ return [
         'nav_setup' => 'Configuration',
     ],
 
+    'install' => [
+        'title' => 'Première installation',
+        'intro' => 'Créez le compte administrateur de votre organisation. Cet écran n’est plus accessible une fois le compte créé.',
+        'code' => 'Code d’installation',
+        'code_help' => 'Il prouve que vous gérez ce serveur. Ouvrez ce fichier avec le gestionnaire de fichiers de votre hébergeur et copiez le code :',
+        'bad_code' => 'Ce code ne correspond pas à celui du fichier.',
+        'bad_email' => 'Saisissez une adresse e-mail valide.',
+        'password' => 'Mot de passe',
+        'password_help' => '12 caractères minimum. Une phrase de plusieurs mots est plus facile à retenir.',
+        'password_confirmation' => 'Confirmez le mot de passe',
+        'password_length' => 'Le mot de passe doit contenir au moins 12 caractères.',
+        'password_mismatch' => 'Les deux mots de passe sont différents.',
+        'submit' => 'Créer le compte',
+        'done' => 'Compte créé. Dernière étape : générez la clé de chiffrement pour activer le formulaire public.',
+    ],
+
     'reports' => [
         'title' => 'Signalements',
         'empty' => 'Aucun signalement pour le moment.',

@@ -76,22 +76,20 @@ cp .env.example .env            # then set APP_ENV=local, APP_DEBUG=true, SESSIO
 php artisan key:generate
 touch database/database.sqlite
 php artisan migrate
-
-# Set ADMIN_EMAIL and ADMIN_PASSWORD (12+ characters) in .env, then:
-php artisan safeintake:admin    # then remove ADMIN_PASSWORD from .env
-
 php artisan serve               # http://127.0.0.1:8000
 ```
 
 Then:
 
-1. Open `/admin`, sign in, go to **Settings**.
-2. Enter the organisation name.
+1. Open `/admin`. On a new installation, the **First-time setup** screen asks for an email address, a password and the setup code found in `storage/app/private/setup-code.txt`. The code proves that you manage the server, so a stranger cannot claim the site first. The file is deleted and the screen closes once the account exists.
+2. In **Settings**, enter the organisation name.
 3. Click **Generate a key pair**. The private key file downloads. Store it safely, with an offline backup.
 4. Tick the confirmation box and **Activate this key**. The public form is now live at `/`.
 5. To read reports, open **Reports** and load the private key file.
 
 Run the tests with `php artisan test`.
+
+**Lost password, or no browser?** Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12+ characters) in `.env`, run `php artisan config:clear` then `php artisan safeintake:admin`, and remove `ADMIN_PASSWORD` from `.env`. This creates the administrator or replaces the existing one. Reports and keys are not affected.
 
 ## Installing on shared hosting
 
@@ -100,20 +98,20 @@ SafeIntake is meant to run on ordinary, inexpensive shared hosting (cPanel or si
 1. **On your computer**, run `composer install --no-dev --optimize-autoloader` so the `vendor/` folder is ready.
 2. **Upload** the whole project *outside* the public web folder, for example to `~/safeintake/`.
 3. **Point the domain or subdomain** to `~/safeintake/public` (in cPanel: *Domains → Document root*). If you cannot change the document root, copy the contents of `public/` into `public_html/` and fix the two paths at the top of `public_html/index.php` so they point to `~/safeintake/`. Never expose the project root: `.env` and `database/` must not be reachable from the web.
-4. **Create `.env`** from `.env.example`. Set `APP_URL`, keep `APP_DEBUG=false`, and set `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
+4. **Create `.env`** from `.env.example`. Set `APP_URL` and keep `APP_DEBUG=false`.
 5. **Through SSH or the host's terminal**, from `~/safeintake/`:
    ```bash
    php artisan key:generate
    touch database/database.sqlite
    php artisan migrate --force
-   php artisan safeintake:admin
    php artisan config:cache
    ```
-   Then remove `ADMIN_PASSWORD` from `.env`. Without SSH, run these commands locally and upload `database/database.sqlite` and `.env`.
+   Without SSH, skip the last command, run the others locally and upload `database/database.sqlite` and `.env`.
 6. **Permissions:** `storage/`, `bootstrap/cache/` and `database/` (folder and `.sqlite` file) must be writable by PHP.
 7. **Enable HTTPS** (free Let's Encrypt certificates are usually one click away). Without it, browsers refuse to encrypt.
 8. **PHP limits:** for 5 MB attachments set `post_max_size = 10M` (via *MultiPHP INI Editor* or `.user.ini`).
 9. **Access logs:** where the panel allows it, disable or shorten raw access logs (cPanel: *Raw Access → uncheck archiving*), or ask the host to anonymise IP addresses.
+10. **Create the administrator account** at `/admin`: open `storage/app/private/setup-code.txt` with the host's file manager and follow the steps listed under *Local installation*.
 
 ## Roadmap
 
@@ -161,13 +159,15 @@ PHP 8.3 ou plus récent et HTTPS sont nécessaires (les navigateurs n'autorisent
 1. Sur votre ordinateur : `composer install --no-dev --optimize-autoloader`.
 2. Envoyez le projet **hors** du dossier public, par exemple dans `~/safeintake/`.
 3. Faites pointer le domaine ou sous-domaine vers `~/safeintake/public`. Le fichier `.env` et le dossier `database/` ne doivent jamais être accessibles depuis le web.
-4. Créez `.env` à partir de `.env.example` (`APP_URL`, `APP_DEBUG=false`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`).
-5. En SSH : `php artisan key:generate`, `touch database/database.sqlite`, `php artisan migrate --force`, `php artisan safeintake:admin`, `php artisan config:cache`. Supprimez ensuite `ADMIN_PASSWORD` du fichier `.env`.
+4. Créez `.env` à partir de `.env.example` (`APP_URL`, `APP_DEBUG=false`).
+5. En SSH : `php artisan key:generate`, `touch database/database.sqlite`, `php artisan migrate --force`, `php artisan config:cache`.
 6. Donnez à PHP les droits d'écriture sur `storage/`, `bootstrap/cache/` et `database/`.
 7. Activez HTTPS et, pour des pièces jointes de 5 Mo, réglez `post_max_size = 10M`.
 8. Si possible, désactivez ou raccourcissez la conservation des journaux d'accès bruts.
 
-Ensuite : connectez-vous sur `/admin`, renseignez le nom de l'organisation, générez la paire de clés, **mettez le fichier de clé privée en lieu sûr** (avec une copie hors ligne), puis activez la clé. Le formulaire public est alors disponible à l'adresse `/`.
+Ensuite, ouvrez `/admin`. L'écran **Première installation** demande une adresse e-mail, un mot de passe et le code d'installation, à lire dans `storage/app/private/setup-code.txt` avec le gestionnaire de fichiers de l'hébergeur. Ce code empêche un inconnu de s'approprier le site avant vous ; l'écran se ferme une fois le compte créé. Renseignez ensuite le nom de l'organisation, générez la paire de clés, **mettez le fichier de clé privée en lieu sûr** (avec une copie hors ligne), puis activez la clé. Le formulaire public est alors disponible à l'adresse `/`.
+
+**Mot de passe perdu ?** Renseignez `ADMIN_EMAIL` et `ADMIN_PASSWORD` (12 caractères minimum) dans `.env`, lancez `php artisan config:clear` puis `php artisan safeintake:admin`, et supprimez `ADMIN_PASSWORD` du fichier. Les signalements et les clés ne sont pas touchés.
 
 ### Feuille de route
 

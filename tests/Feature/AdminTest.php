@@ -20,6 +20,7 @@ class AdminTest extends TestCase
 
     public function test_the_admin_command_stores_an_argon2id_hash_and_keeps_a_single_admin(): void
     {
+        Storage::fake('local');
         User::create(['name' => 'Old', 'email' => 'old@example.test', 'password' => 'whatever-123']);
         config([
             'safeintake.admin.email' => 'admin@example.test',

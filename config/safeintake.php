@@ -23,9 +23,16 @@ return [
     'locales' => ['fr', 'en'],
 
     /*
-    | The single administrator, created with `php artisan safeintake:admin`.
-    | ADMIN_PASSWORD is only read by that command: remove it from .env
-    | once the account exists. Only the Argon2id hash is stored.
+    | Language used when the URL has no ?lang=. Kept here because
+    | app()->setLocale() overwrites config('app.locale') during a request.
+    */
+    'default_locale' => env('APP_LOCALE', 'fr'),
+
+    /*
+    | The single administrator is normally created in the browser, at
+    | /admin/install. These values are only read by the command-line
+    | alternative, `php artisan safeintake:admin`, which also resets a lost
+    | password: remove ADMIN_PASSWORD from .env afterwards.
     */
     'admin' => [
         'name' => env('ADMIN_NAME', 'Administrator'),

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\InstallController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SetupController;
 use Illuminate\Support\Facades\Route;
@@ -11,6 +12,10 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {
+        // First run only: both redirect to the login page once an account exists.
+        Route::get('install', [InstallController::class, 'show'])->name('install');
+        Route::post('install', [InstallController::class, 'store'])->name('install.store');
+
         Route::get('login', [AuthController::class, 'show'])->name('login');
         Route::post('login', [AuthController::class, 'login'])->name('login.attempt');
     });

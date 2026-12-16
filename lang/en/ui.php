@@ -124,6 +124,22 @@ return [
         'nav_setup' => 'Settings',
     ],
 
+    'install' => [
+        'title' => 'First-time setup',
+        'intro' => 'Create your organization’s administrator account. This screen is no longer available once the account exists.',
+        'code' => 'Setup code',
+        'code_help' => 'It proves that you manage this server. Open this file with your host’s file manager and copy the code:',
+        'bad_code' => 'This code does not match the one in the file.',
+        'bad_email' => 'Enter a valid email address.',
+        'password' => 'Password',
+        'password_help' => 'At least 12 characters. A phrase of several words is easier to remember.',
+        'password_confirmation' => 'Confirm the password',
+        'password_length' => 'The password must be at least 12 characters long.',
+        'password_mismatch' => 'The two passwords are different.',
+        'submit' => 'Create the account',
+        'done' => 'Account created. Last step: generate the encryption key to activate the public form.',
+    ],
+
     'reports' => [
         'title' => 'Reports',
         'empty' => 'No reports yet.',

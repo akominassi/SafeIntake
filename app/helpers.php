@@ -9,7 +9,7 @@ if (! function_exists('localized_route')) {
     {
         $locale ??= app()->getLocale();
 
-        if ($locale !== config('app.locale')) {
+        if ($locale !== config('safeintake.default_locale')) {
             $parameters['lang'] = $locale;
         }
 

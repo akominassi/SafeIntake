@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,8 +14,12 @@ use Illuminate\View\View;
 
 class AuthController extends Controller
 {
-    public function show(): View
+    public function show(): View|RedirectResponse
     {
+        if (! User::exists()) {
+            return redirect()->to(localized_route('admin.install'));
+        }
+
         return view('admin.login');
     }
 
@@ -41,7 +46,7 @@ class AuthController extends Controller
         RateLimiter::clear($key);
         $request->session()->regenerate();
 
-        return redirect()->intended(route('admin.reports.index'));
+        return redirect()->intended(localized_route('admin.reports.index'));
     }
 
     public function logout(Request $request): RedirectResponse
@@ -50,6 +55,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('admin.login');
+        return redirect()->to(localized_route('admin.login'));
     }
 }
