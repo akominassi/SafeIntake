@@ -17,7 +17,7 @@ Reports are encrypted in the reporter's browser before they are sent. The server
 - **No identifying metadata.** On public routes the IP address, user agent, referrer and proxy headers are erased before any application code runs. Public pages set no cookie, load nothing from third parties and contain no analytics.
 - **Anonymous tracking code.** A random 120-bit code is shown once. Only its Argon2id hash is stored. The tracking page shows: received / under review / closed.
 - **Quick exit** on every public page (button and Escape key), using `location.replace()` so the Back button does not return to the page.
-- **Organisation area.** A single administrator (created from `.env`, password stored as an Argon2id hash) lists reports, decrypts them *in the browser* by loading the private key file, downloads decrypted attachments and changes their status.
+- **Organisation area.** A single administrator (account created in the browser on first run, password stored as an Argon2id hash) lists reports, decrypts them *in the browser* by loading the private key file, downloads decrypted attachments and changes their status.
 - Sober, accessible, mobile-first interface. Plain Blade and vanilla JavaScript: no build step, no CDN, no framework on the client.
 
 ## How it works
